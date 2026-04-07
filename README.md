@@ -85,7 +85,6 @@ The application follows a modern web architecture:
 - Access to all user plans across the platform
 - View all registered users in the Members section
 - System-wide visibility for monitoring and support
-- Default admin credentials: username `admin`, password `admin`
 
 ## Getting Started
 
@@ -97,7 +96,7 @@ The application follows a modern web architecture:
 ### Installation
 1. Clone the repository
 2. Install dependencies with `npm install`
-3. Set up environment variables (especially `ANTHROPIC_API_KEY`)
+3. Set up environment variables (especially `ANTHROPIC_API_KEY`). To create an initial admin user automatically, set `ADMIN_PASSWORD` (and optionally `ADMIN_USERNAME`, defaults to `admin`).
 4. Initialize the database with `npm run db:push`
 5. Start the development server with `npm run dev`
 
