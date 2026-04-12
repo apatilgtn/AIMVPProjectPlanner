@@ -12,6 +12,11 @@ for i in {1..20}; do
     echo "Server started."
     break
   fi
+  if [ $i -eq 20 ]; then
+    echo "Server failed to start."
+    kill $SERVER_PID 2>/dev/null || true
+    exit 1
+  fi
   sleep 1
 done
 
