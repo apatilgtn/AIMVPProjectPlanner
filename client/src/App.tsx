@@ -14,12 +14,10 @@ import PlaceholderPage from "@/pages/PlaceholderPage";
 import { MessageSquare, BarChart, FileText, Users, Archive, Settings, Loader2 } from 'lucide-react';
 
 // Protected route component
-interface ProtectedRouteProps {
-  component: React.ComponentType<any>;
-  [key: string]: any;
-}
-
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ component: Component, ...rest }) => {
+const ProtectedRoute = <P extends object>({
+  component: Component,
+  ...rest
+}: { component: React.ComponentType<P> } & P) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [, navigate] = useLocation();
 
@@ -52,7 +50,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ component: Component, .
     );
   }
 
-  return isAuthenticated ? <Component {...rest} /> : null;
+  return isAuthenticated ? <Component {...(rest as P)} /> : null;
 };
 
 function Router() {
