@@ -1,4 +1,6 @@
 import { Router, Request, Response } from 'express';
+import { isAuthenticated } from '../auth';
+
 import { 
   generateMvpPlan, 
   generateFeatureIdeas, 
@@ -10,7 +12,7 @@ import {
 const aiRouter = Router();
 
 // Generate MVP Plan
-aiRouter.post('/generate-plan', async (req: Request, res: Response) => {
+aiRouter.post('/generate-plan', isAuthenticated, async (req: Request, res: Response) => {
   try {
     const {
       projectName,
@@ -53,7 +55,7 @@ aiRouter.post('/generate-plan', async (req: Request, res: Response) => {
 });
 
 // Generate Features
-aiRouter.post('/generate-features', async (req: Request, res: Response) => {
+aiRouter.post('/generate-features', isAuthenticated, async (req: Request, res: Response) => {
   try {
     const {
       projectName,
@@ -92,7 +94,7 @@ aiRouter.post('/generate-features', async (req: Request, res: Response) => {
 });
 
 // Generate Milestones
-aiRouter.post('/generate-milestones', async (req: Request, res: Response) => {
+aiRouter.post('/generate-milestones', isAuthenticated, async (req: Request, res: Response) => {
   try {
     const {
       projectName,
@@ -133,7 +135,7 @@ aiRouter.post('/generate-milestones', async (req: Request, res: Response) => {
 });
 
 // Generate KPIs
-aiRouter.post('/generate-kpis', async (req: Request, res: Response) => {
+aiRouter.post('/generate-kpis', isAuthenticated, async (req: Request, res: Response) => {
   try {
     const {
       projectName,
@@ -172,7 +174,7 @@ aiRouter.post('/generate-kpis', async (req: Request, res: Response) => {
 });
 
 // Generate Flow Diagrams
-aiRouter.post('/generate-diagrams', async (req: Request, res: Response) => {
+aiRouter.post('/generate-diagrams', isAuthenticated, async (req: Request, res: Response) => {
   try {
     const {
       projectName,
