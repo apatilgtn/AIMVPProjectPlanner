@@ -219,7 +219,7 @@ const AuthPage: React.FC = () => {
                           <FormItem>
                             <FormLabel>Username</FormLabel>
                             <FormControl>
-                              <Input placeholder="admin" {...field} />
+                              <Input placeholder="Enter username" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -294,11 +294,6 @@ const AuthPage: React.FC = () => {
                 </TabsContent>
               </Tabs>
             </CardContent>
-            <CardFooter className="flex justify-center border-t p-4">
-              <p className="text-sm text-slate-500 text-center">
-                Default username: <strong>admin</strong>, password: <strong>admin</strong>
-              </p>
-            </CardFooter>
           </Card>
         </div>
 
