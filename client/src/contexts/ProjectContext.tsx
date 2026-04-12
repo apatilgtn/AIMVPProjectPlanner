@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
+import { MarkerType } from "reactflow";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -79,6 +80,9 @@ export type FlowNodeType = {
     isDragging?: boolean;
   };
   draggable?: boolean;
+  style?: Record<string, any>;
+  className?: string;
+  [key: string]: any; // Allow other properties from reactflow Node
 };
 
 export type FlowEdgeType = {
@@ -87,6 +91,10 @@ export type FlowEdgeType = {
   target: string;
   type?: string;
   label?: string;
+  animated?: boolean;
+  style?: Record<string, any>;
+  markerEnd?: { type: MarkerType; [key: string]: any } | string;
+  [key: string]: any; // Allow other properties from reactflow Edge
 };
 
 export type FlowDiagramType = {

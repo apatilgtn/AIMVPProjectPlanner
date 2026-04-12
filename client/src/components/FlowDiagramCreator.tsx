@@ -204,16 +204,29 @@ const FlowDiagramCreator: React.FC = () => {
     const typedNodes = nodes.map(node => ({
       ...node,
       type: node.type || 'custom', // Ensure type is never undefined
+      data: {
+        label: node.data?.label || '',
+        type: node.data?.type,
+        description: node.data?.description,
+        color: node.data?.color,
+        isDragging: node.data?.isDragging,
+      },
+    }));
+
+    // Ensure edges have required properties to match FlowEdgeType
+    const typedEdges = edges.map(edge => ({
+      ...edge,
+      label: typeof edge.label === 'string' ? edge.label : undefined,
     }));
     
     const diagramData = {
       title: diagramTitle,
       description: diagramDescription,
       nodes: typedNodes,
-      edges,
+      edges: typedEdges,
     };
 
-    setFlowDiagram(diagramData as any); // Type cast to fix incompatibility
+    setFlowDiagram(diagramData);
     
     toast({
       title: "Diagram saved",

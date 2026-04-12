@@ -11,7 +11,8 @@ import {
   insertMilestoneSchema,
   insertKpiSchema,
   insertFlowDiagramSchema,
-  insertMvpPlanSchema
+  insertMvpPlanSchema,
+  type MvpPlan
 } from "@shared/schema";
 import { setupAuth, isAuthenticated } from "./auth";
 import aiRouter from "./routes/ai";
@@ -89,9 +90,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/projects", async (req: Request, res: Response) => {
+  app.post("/api/projects", isAuthenticated, async (req: Request, res: Response) => {
     try {
-      const validatedData = insertProjectSchema.parse(req.body);
+      const validatedData = insertProjectSchema.parse({
+        ...req.body,
+        userId: req.user?.id
+      });
       const project = await storage.createProject(validatedData);
       res.status(201).json(project);
     } catch (error) {
@@ -102,9 +106,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/projects/:id", async (req: Request, res: Response) => {
+  app.patch("/api/projects/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
+      // IDOR protection
+      const existingProject = await storage.getProject(id);
+      if (!existingProject) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+      if (existingProject.userId !== req.user?.id && req.user?.username !== 'admin') {
+        return res.status(403).json({ message: "Forbidden: You do not have permission to modify this project" });
+      }
+
       const validatedData = insertProjectSchema.partial().parse(req.body);
       const project = await storage.updateProject(id, validatedData);
       
@@ -121,9 +134,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/projects/:id", async (req: Request, res: Response) => {
+  app.delete("/api/projects/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
+      // IDOR protection
+      const existingProject = await storage.getProject(id);
+      if (!existingProject) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+      if (existingProject.userId !== req.user?.id && req.user?.username !== 'admin') {
+        return res.status(403).json({ message: "Forbidden: You do not have permission to modify this project" });
+      }
+
       const success = await storage.deleteProject(id);
       
       if (!success) {
@@ -147,7 +169,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/features", async (req: Request, res: Response) => {
+  app.post("/api/features", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertFeatureSchema.parse(req.body);
       const feature = await storage.createFeature(validatedData);
@@ -160,7 +182,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/features/:id", async (req: Request, res: Response) => {
+  app.patch("/api/features/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertFeatureSchema.partial().parse(req.body);
@@ -179,7 +201,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/features/:id", async (req: Request, res: Response) => {
+  app.delete("/api/features/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const success = await storage.deleteFeature(id);
@@ -205,7 +227,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/validation-methods", async (req: Request, res: Response) => {
+  app.post("/api/validation-methods", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertValidationMethodSchema.parse(req.body);
       const method = await storage.createValidationMethod(validatedData);
@@ -218,7 +240,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/validation-methods/:id", async (req: Request, res: Response) => {
+  app.patch("/api/validation-methods/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertValidationMethodSchema.partial().parse(req.body);
@@ -248,7 +270,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/competitors", async (req: Request, res: Response) => {
+  app.post("/api/competitors", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertCompetitorSchema.parse(req.body);
       const competitor = await storage.createCompetitor(validatedData);
@@ -261,7 +283,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/competitors/:id", async (req: Request, res: Response) => {
+  app.patch("/api/competitors/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertCompetitorSchema.partial().parse(req.body);
@@ -291,7 +313,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/competitive-features", async (req: Request, res: Response) => {
+  app.post("/api/competitive-features", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertCompetitiveFeatureSchema.parse(req.body);
       const feature = await storage.createCompetitiveFeature(validatedData);
@@ -304,7 +326,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/competitive-features/:id", async (req: Request, res: Response) => {
+  app.patch("/api/competitive-features/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertCompetitiveFeatureSchema.partial().parse(req.body);
@@ -334,7 +356,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/milestones", async (req: Request, res: Response) => {
+  app.post("/api/milestones", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertMilestoneSchema.parse(req.body);
       const milestone = await storage.createMilestone(validatedData);
@@ -347,7 +369,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/milestones/:id", async (req: Request, res: Response) => {
+  app.patch("/api/milestones/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertMilestoneSchema.partial().parse(req.body);
@@ -377,7 +399,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/kpis", async (req: Request, res: Response) => {
+  app.post("/api/kpis", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertKpiSchema.parse(req.body);
       const kpi = await storage.createKpi(validatedData);
@@ -390,7 +412,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/kpis/:id", async (req: Request, res: Response) => {
+  app.patch("/api/kpis/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertKpiSchema.partial().parse(req.body);
@@ -420,7 +442,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/flow-diagrams", async (req: Request, res: Response) => {
+  app.post("/api/flow-diagrams", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const validatedData = insertFlowDiagramSchema.parse(req.body);
       const diagram = await storage.createFlowDiagram(validatedData);
@@ -433,7 +455,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/flow-diagrams/:id", async (req: Request, res: Response) => {
+  app.patch("/api/flow-diagrams/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = Number(req.params.id);
       const validatedData = insertFlowDiagramSchema.partial().parse(req.body);
@@ -617,12 +639,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      let plans = await storage.getAllMvpPlans();
+      let plans: MvpPlan[];
       
       // If admin, show all plans
-      // Otherwise filter plans by userId
-      if (username !== 'admin') {
-        plans = plans.filter(plan => plan.userId === userId);
+      // Otherwise fetch plans filtered by userId at the database level
+      if (username === 'admin') {
+        plans = await storage.getAllMvpPlans();
+      } else {
+        plans = await storage.getMvpPlansByUserId(userId);
       }
       
       res.json({
@@ -704,7 +728,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
   
   // DELETE endpoint for MVP plans
-  app.delete("/api/mvp-plans/:id", async (req: Request, res: Response) => {
+  app.delete("/api/mvp-plans/:id", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       const success = await storage.deleteMvpPlan(id);

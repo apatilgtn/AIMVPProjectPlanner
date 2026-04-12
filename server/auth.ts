@@ -5,7 +5,7 @@ import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
-import { User as SelectUser } from "@shared/schema";
+import { User as SelectUser, insertUserSchema } from "@shared/schema";
 import MemoryStore from "memorystore";
 
 declare global {
@@ -30,16 +30,23 @@ async function comparePasswords(supplied: string, stored: string) {
 }
 
 export async function setupAuth(app: Express) {
-  // Create admin user if it doesn't exist
+  // Create admin user if it doesn't exist, only if ADMIN_PASSWORD is set
   try {
-    const existingAdmin = await storage.getUserByUsername("admin");
-    if (!existingAdmin) {
-      const hashedPassword = await hashPassword("admin");
-      await storage.createUser({
-        username: "admin",
-        password: hashedPassword,
-      });
-      console.log("Admin user created successfully");
+    const adminUsername = process.env.ADMIN_USERNAME || "admin";
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (adminPassword) {
+      const existingAdmin = await storage.getUserByUsername(adminUsername);
+      if (!existingAdmin) {
+        const hashedPassword = await hashPassword(adminPassword);
+        await storage.createUser({
+          username: adminUsername,
+          password: hashedPassword,
+        });
+        console.log(`Admin user '${adminUsername}' created successfully`);
+      }
+    } else {
+      console.log("ADMIN_PASSWORD environment variable is not set. Default admin user will not be created automatically.");
     }
   } catch (error) {
     console.error("Error creating admin user:", error);
@@ -91,7 +98,18 @@ export async function setupAuth(app: Express) {
   // Authentication routes
   app.post("/api/register", async (req, res, next) => {
     try {
-      const existingUser = await storage.getUserByUsername(req.body.username);
+      const validationResult = insertUserSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid input",
+          errors: validationResult.error.errors
+        });
+      }
+
+      const { username, password } = validationResult.data;
+
+      const existingUser = await storage.getUserByUsername(username);
       if (existingUser) {
         return res.status(400).json({
           success: false,
@@ -100,8 +118,8 @@ export async function setupAuth(app: Express) {
       }
 
       const user = await storage.createUser({
-        ...req.body,
-        password: await hashPassword(req.body.password),
+        username,
+        password: await hashPassword(password),
       });
 
       req.login(user, (err) => {
