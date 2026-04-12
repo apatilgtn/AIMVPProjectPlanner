@@ -7,15 +7,29 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
+// Overload signatures to support both the previous and new usages in the codebase
+export async function apiRequest(method: string, url: string, data?: unknown): Promise<any>;
+export async function apiRequest(url: string, options?: { method?: string; data?: unknown }): Promise<any>;
 export async function apiRequest(
-  url: string,
-  options?: {
-    method?: string;
-    data?: unknown;
-  },
+  methodOrUrl: string,
+  urlOrOptions?: string | { method?: string; data?: unknown },
+  dataArg?: unknown,
 ): Promise<any> {
-  const method = options?.method || 'GET';
-  const data = options?.data;
+  let method: string;
+  let url: string;
+  let data: unknown;
+
+  // If the second argument is a string, it's the (method, url, data) signature
+  if (typeof urlOrOptions === 'string') {
+    method = methodOrUrl;
+    url = urlOrOptions;
+    data = dataArg;
+  } else {
+    // It's the (url, options) signature
+    url = methodOrUrl;
+    method = urlOrOptions?.method || 'GET';
+    data = urlOrOptions?.data;
+  }
   
   const res = await fetch(url, {
     method,
@@ -25,10 +39,13 @@ export async function apiRequest(
   });
 
   await throwIfResNotOk(res);
+
+  // Note: the previous implementation returned Promise<any> and did res.json() internally
+  // We maintain that behavior here but support the method, url signature
   try {
     return await res.json();
   } catch (e) {
-    return res;
+    return res; // Fallback to raw response if json parsing fails
   }
 }
 
