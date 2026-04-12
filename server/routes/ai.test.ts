@@ -44,6 +44,64 @@ describe('aiRouter - generate-plan', () => {
     });
   });
 
+  it('should return 400 if any required fields are individually missing', async () => {
+    const requiredFields = ['projectName', 'industry', 'targetAudience', 'problemStatement', 'keyBenefits'];
+
+    for (const missingField of requiredFields) {
+      const body: Record<string, any> = {
+        projectName: 'Test Project',
+        industry: 'Tech',
+        targetAudience: 'Developers',
+        problemStatement: 'Hard to test',
+        keyBenefits: ['Saves time'],
+      };
+
+      delete body[missingField];
+
+      mockRequest = { body };
+
+      statusMock.mockClear();
+      jsonMock.mockClear();
+
+      await generatePlanHandler(mockRequest as Request, mockResponse as Response);
+
+      expect(statusMock).toHaveBeenCalledWith(400);
+      expect(jsonMock).toHaveBeenCalledWith({
+        success: false,
+        error: 'Missing required fields'
+      });
+    }
+  });
+
+  it('should return 400 if any required string field is empty string', async () => {
+    const stringFields = ['projectName', 'industry', 'targetAudience', 'problemStatement'];
+
+    for (const emptyField of stringFields) {
+      const body: Record<string, any> = {
+        projectName: 'Test Project',
+        industry: 'Tech',
+        targetAudience: 'Developers',
+        problemStatement: 'Hard to test',
+        keyBenefits: ['Saves time'],
+      };
+
+      body[emptyField] = '';
+
+      mockRequest = { body };
+
+      statusMock.mockClear();
+      jsonMock.mockClear();
+
+      await generatePlanHandler(mockRequest as Request, mockResponse as Response);
+
+      expect(statusMock).toHaveBeenCalledWith(400);
+      expect(jsonMock).toHaveBeenCalledWith({
+        success: false,
+        error: 'Missing required fields'
+      });
+    }
+  });
+
   it('should return 500 if generateMvpPlan throws an error', async () => {
     mockRequest = {
       body: {
