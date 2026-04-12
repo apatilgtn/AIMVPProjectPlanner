@@ -62,11 +62,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         projects = await storage.getProjectsByUserId(userId);
       } else {
         // Get all projects (for demo purposes only)
-        projects = [];
-        for (let i = 1; i <= 100; i++) {
-          const project = await storage.getProject(i);
-          if (project) projects.push(project);
-        }
+        projects = await storage.getAllProjects();
       }
       
       res.json(projects);
