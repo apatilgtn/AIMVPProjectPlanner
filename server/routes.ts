@@ -11,7 +11,8 @@ import {
   insertMilestoneSchema,
   insertKpiSchema,
   insertFlowDiagramSchema,
-  insertMvpPlanSchema
+  insertMvpPlanSchema,
+  type MvpPlan
 } from "@shared/schema";
 import { setupAuth, isAuthenticated } from "./auth";
 import aiRouter from "./routes/ai";
@@ -617,12 +618,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      let plans = await storage.getAllMvpPlans();
+      let plans: MvpPlan[];
       
       // If admin, show all plans
-      // Otherwise filter plans by userId
-      if (username !== 'admin') {
-        plans = plans.filter(plan => plan.userId === userId);
+      // Otherwise fetch plans filtered by userId at the database level
+      if (username === 'admin') {
+        plans = await storage.getAllMvpPlans();
+      } else {
+        plans = await storage.getMvpPlansByUserId(userId);
       }
       
       res.json({

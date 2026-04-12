@@ -92,6 +92,7 @@ export interface IStorage {
   // MVP Plan methods
   getMvpPlan(id: number): Promise<MvpPlan | undefined>;
   getMvpPlansByName(name: string): Promise<MvpPlan[]>;
+  getMvpPlansByUserId(userId: number): Promise<MvpPlan[]>;
   getAllMvpPlans(): Promise<MvpPlan[]>;
   createMvpPlan(plan: InsertMvpPlan): Promise<MvpPlan>;
   updateMvpPlan(id: number, plan: Partial<MvpPlan>): Promise<MvpPlan | undefined>;
@@ -330,6 +331,10 @@ export class DatabaseStorage implements IStorage {
 
   async getMvpPlansByName(name: string): Promise<MvpPlan[]> {
     return await db.select().from(mvpPlans).where(like(mvpPlans.name, `%${name}%`));
+  }
+
+  async getMvpPlansByUserId(userId: number): Promise<MvpPlan[]> {
+    return await db.select().from(mvpPlans).where(eq(mvpPlans.userId, userId)).orderBy(mvpPlans.createdAt);
   }
 
   async getAllMvpPlans(): Promise<MvpPlan[]> {
