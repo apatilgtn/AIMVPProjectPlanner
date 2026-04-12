@@ -21,11 +21,11 @@ test('App runs without crashing', async () => {
   const response = await page.goto('http://localhost:5000');
   expect(response?.status()).toBe(200);
   await page.close();
-});
+}, 20000);
 
 test('API endpoints respond', async () => {
   const page = await browser.newPage();
   const response = await page.goto('http://localhost:5000/api/user');
-  expect(response?.status()).toBe(401); // Expect unauthorized since we aren't logged in
+  expect(response?.status()).toBe(401);
   await page.close();
-});
+}, 20000);

@@ -7,15 +7,28 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
+export async function apiRequest(method: string, url: string, data?: unknown): Promise<any>;
+export async function apiRequest(url: string, options?: { method?: string; data?: unknown }): Promise<any>;
 export async function apiRequest(
-  url: string,
-  options?: {
-    method?: string;
-    data?: unknown;
-  },
+  arg1: string,
+  arg2?: string | { method?: string; data?: unknown },
+  arg3?: unknown,
 ): Promise<any> {
-  const method = options?.method || 'GET';
-  const data = options?.data;
+  let url: string;
+  let method: string = 'GET';
+  let data: unknown;
+
+  if (typeof arg2 === 'string') {
+    // Call signature: apiRequest(method, url, data)
+    method = arg1;
+    url = arg2;
+    data = arg3;
+  } else {
+    // Call signature: apiRequest(url, options)
+    url = arg1;
+    method = arg2?.method || 'GET';
+    data = arg2?.data;
+  }
   
   const res = await fetch(url, {
     method,
