@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { generateMvpPlanHtml } from './documentUtils';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { generateMvpPlanHtml, exportToPdf } from './documentUtils';
 
 describe('generateMvpPlanHtml', () => {
   it('should generate basic html structure without any optional data', () => {
@@ -231,5 +231,103 @@ describe('generateMvpPlanHtml', () => {
     expect(html).toContain('M1');
     expect(html).toContain('KPI 1');
     expect(html).toContain('System Diagrams');
+  });
+});
+
+
+
+
+
+describe('exportToPdf', () => {
+  let originalDocument: any;
+  let timeoutCallbacks: Function[] = [];
+  let originalSetTimeout: any;
+
+  beforeEach(() => {
+    // Setup global document mock since vitest runs in node
+    originalDocument = global.document;
+    global.document = {
+      createElement: vi.fn(),
+      body: {
+        appendChild: vi.fn(),
+        removeChild: vi.fn(),
+      },
+    } as any;
+
+    // Mock setTimeout cleanly
+    timeoutCallbacks = [];
+    originalSetTimeout = global.setTimeout;
+    global.setTimeout = ((cb: Function) => {
+      timeoutCallbacks.push(cb);
+      // Return a dummy NodeJS.Timeout object
+      return { hasRef: () => false, ref: () => {}, refresh: () => {}, unref: () => {} } as any;
+    }) as any;
+  });
+
+  afterEach(() => {
+    global.document = originalDocument;
+    global.setTimeout = originalSetTimeout;
+    vi.restoreAllMocks();
+  });
+
+  it('should create an iframe, set its content, print it, and remove it', async () => {
+    // Mock iframe and its contentWindow
+    const mockPrint = vi.fn();
+    const mockIframe = {
+      style: {},
+      onload: null as (() => void) | null,
+      contentWindow: {
+        document: {
+          createElement: vi.fn((tag) => {
+            if (tag === 'style' || tag === 'title') {
+              return { textContent: '' };
+            }
+            return { textContent: '' };
+          }),
+          head: { appendChild: vi.fn() },
+          body: { innerHTML: '' },
+        },
+        print: mockPrint,
+      },
+      srcdoc: '',
+    };
+
+    // Spy on DOM methods
+    const createElementSpy = vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
+      if (tagName === 'iframe') {
+        return mockIframe as any;
+      }
+      return { textContent: '' } as any;
+    });
+
+    const appendChildSpy = vi.spyOn(document.body, 'appendChild');
+    const removeChildSpy = vi.spyOn(document.body, 'removeChild');
+
+    // Call the function
+    const exportPromise = exportToPdf('Test Project');
+    await Promise.resolve(); // let microtasks run if any
+
+    // Verify iframe was created and appended
+    expect(createElementSpy).toHaveBeenCalledWith('iframe');
+    expect(appendChildSpy).toHaveBeenCalledWith(mockIframe);
+
+    // Simulate iframe loading
+    if (mockIframe.onload) {
+      mockIframe.onload();
+    }
+
+    // Process timeouts manually
+    expect(timeoutCallbacks.length).toBeGreaterThan(0);
+    timeoutCallbacks[0](); // First setTimeout
+    expect(timeoutCallbacks.length).toBeGreaterThan(1);
+    timeoutCallbacks[1](); // Second setTimeout inside the first one
+
+    await exportPromise;
+
+    // Verify print was called
+    expect(mockPrint).toHaveBeenCalled();
+
+    // Verify iframe was removed
+    expect(removeChildSpy).toHaveBeenCalledWith(mockIframe);
   });
 });
