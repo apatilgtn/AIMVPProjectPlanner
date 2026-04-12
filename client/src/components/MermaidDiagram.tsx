@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import mermaid from 'mermaid';
+import DOMPurify from 'dompurify';
 import { cn } from '@/lib/utils';
 import { Spinner } from '@/components/ui/spinner';
 
@@ -78,11 +79,13 @@ const MermaidDiagram = ({ chart, className = '' }: MermaidDiagramProps) => {
     );
   }
 
+  const sanitizedSvgCode = DOMPurify.sanitize(svgCode);
+
   return (
     <div 
       className={cn('mermaid-diagram', className)} 
       ref={mermaidRef}
-      dangerouslySetInnerHTML={{ __html: svgCode }}
+      dangerouslySetInnerHTML={{ __html: sanitizedSvgCode }}
     />
   );
 };
