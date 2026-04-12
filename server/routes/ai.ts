@@ -10,7 +10,7 @@ import {
 const aiRouter = Router();
 
 // Generate MVP Plan
-aiRouter.post('/generate-plan', async (req: Request, res: Response) => {
+export const generatePlanHandler = async (req: Request, res: Response) => {
   try {
     const {
       projectName,
@@ -50,7 +50,9 @@ aiRouter.post('/generate-plan', async (req: Request, res: Response) => {
       error: error instanceof Error ? error.message : 'Unknown error occurred'
     });
   }
-});
+};
+
+aiRouter.post('/generate-plan', generatePlanHandler);
 
 // Generate Features
 aiRouter.post('/generate-features', async (req: Request, res: Response) => {
