@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { generateMvpPlanHtml } from './documentUtils';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { generateMvpPlanHtml, exportToDocx } from './documentUtils';
 
 describe('generateMvpPlanHtml', () => {
   it('should generate basic html structure without any optional data', () => {
@@ -231,5 +231,63 @@ describe('generateMvpPlanHtml', () => {
     expect(html).toContain('M1');
     expect(html).toContain('KPI 1');
     expect(html).toContain('System Diagrams');
+  });
+});
+
+describe('exportToDocx', () => {
+  let originalWindow: any;
+  let originalDocument: any;
+  let originalAlert: any;
+
+  beforeEach(() => {
+    originalWindow = global.window;
+    originalDocument = global.document;
+    originalAlert = global.alert;
+
+    const mockAnchor = { click: vi.fn() };
+    global.document = {
+      createElement: vi.fn().mockReturnValue(mockAnchor),
+      body: {
+        appendChild: vi.fn(),
+        removeChild: vi.fn(),
+      }
+    } as any;
+
+    global.window = {
+      URL: {
+        createObjectURL: vi.fn().mockReturnValue('mock-url'),
+        revokeObjectURL: vi.fn(),
+      }
+    } as any;
+
+    global.alert = vi.fn();
+  });
+
+  afterEach(() => {
+    global.window = originalWindow;
+    global.document = originalDocument;
+    global.alert = originalAlert;
+  });
+
+  it('should successfully create a blob and trigger download', async () => {
+    await exportToDocx('Test Project');
+    expect(global.window.URL.createObjectURL).toHaveBeenCalled();
+    expect(global.document.createElement).toHaveBeenCalledWith('a');
+    expect(global.alert).toHaveBeenCalled();
+  });
+
+  it('should handle errors gracefully', async () => {
+    const error = new Error('Mock error');
+    global.window.URL.createObjectURL = vi.fn().mockImplementation(() => {
+      throw error;
+    });
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await exportToDocx('Test Project');
+
+    expect(consoleSpy).toHaveBeenCalledWith('Error generating document:', error);
+    expect(global.alert).toHaveBeenCalledWith('Failed to generate the document. Please try again.');
+
+    consoleSpy.mockRestore();
   });
 });

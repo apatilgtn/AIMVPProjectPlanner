@@ -529,7 +529,7 @@ export const exportToDocx = async (
     // Alert the user about opening in Word
     alert('Your plan has been exported as an HTML file. You can open this file in Microsoft Word and then save it as a DOCX file.');
   } catch (error) {
-    console.error('Error generating HTML for Word:', error);
-    throw error;
+    console.error('Error generating document:', error);
+    alert('Failed to generate the document. Please try again.');
   }
 };
