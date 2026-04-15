@@ -20,7 +20,7 @@ import { MvpPlanResponse, FeaturesResponse, MilestonesResponse, KpisResponse, Di
 import { toast } from '@/hooks/use-toast';
 import { exportToPdf, exportToDocx } from '@/lib/documentUtils';
 import DiagramsView from '@/components/DiagramsView';
-import SimpleDiagramsView from '@/components/SimpleDiagramsView';
+import SimpleDiagramsView, { DiagramsResponse as SimpleDiagramsResponse } from '@/components/SimpleDiagramsView';
 import { insertMvpPlanSchema } from '@shared/schema';
 import { 
   BrainCircuit, 
@@ -60,7 +60,7 @@ export default function SimpleMvpCreator() {
   const [aiFeatures, setAiFeatures] = useState<{ success: boolean; data: FeaturesResponse } | null>(null);
   const [aiMilestones, setAiMilestones] = useState<{ success: boolean; data: MilestonesResponse } | null>(null);
   const [aiKpis, setAiKpis] = useState<{ success: boolean; data: KpisResponse } | null>(null);
-  const [aiDiagrams, setAiDiagrams] = useState<{ success: boolean; data: DiagramsResponse } | null>(null);
+  const [aiDiagrams, setAiDiagrams] = useState<{ success: boolean; data: SimpleDiagramsResponse } | null>(null);
   const [generationSteps, setGenerationSteps] = useState<{
     plan: 'idle' | 'loading' | 'complete' | 'error';
     features: 'idle' | 'loading' | 'complete' | 'error';
@@ -427,7 +427,7 @@ export default function SimpleMvpCreator() {
         aiFeatures,
         aiMilestones,
         aiKpis,
-        aiDiagrams
+        aiDiagrams as any
       );
       
       toast({
@@ -1426,7 +1426,7 @@ export default function SimpleMvpCreator() {
                               aiFeatures,
                               aiMilestones,
                               aiKpis,
-                              aiDiagrams
+                              aiDiagrams as any
                             );
                             
                             toast({
