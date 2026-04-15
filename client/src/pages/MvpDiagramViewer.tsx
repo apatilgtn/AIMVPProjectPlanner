@@ -5,12 +5,12 @@ import { useQuery } from '@tanstack/react-query';
 import { Spinner } from '@/components/ui/spinner';
 import { Network, ArrowLeft } from 'lucide-react';
 import { useLocation, useRoute } from 'wouter';
-import SimpleDiagramsView from '@/components/SimpleDiagramsView';
+import SimpleDiagramsView, { DiagramsResponse as SimpleDiagramsResponse } from '@/components/SimpleDiagramsView';
 import { DiagramsResponse } from '@/types/ai';
 
 const MvpDiagramViewer = () => {
   const [, navigate] = useLocation();
-  const [diagrams, setDiagrams] = useState<DiagramsResponse | null>(null);
+  const [diagrams, setDiagrams] = useState<SimpleDiagramsResponse | null>(null);
   const [match, params] = useRoute<{ planId?: string }>('/diagrams/:planId?');
   
   // Get plan ID from route params or session storage as fallback
@@ -24,11 +24,19 @@ const MvpDiagramViewer = () => {
   }, [params?.planId]);
 
   // Sample data for testing the diagram components
-  const sampleDiagrams: DiagramsResponse = {
-    userFlowDiagram: "graph TD\n  A[User] --> B[Sign Up/Login]\n  B --> C[Dashboard]\n  C --> D[Create MVP Plan]\n  D --> E[View Results]",
-    dataFlowDiagram: "graph LR\n  A[User Input] --> B[API]\n  B --> C[Database]\n  C --> B\n  B --> D[Client]",
-    systemArchitectureDiagram: "graph TD\n  A[Frontend] --> B[API Gateway]\n  B --> C[Backend Services]\n  C --> D[Database]",
-    explanation: "User Flow: The diagram shows how users navigate through the application starting with sign-up/login, then to the dashboard, creating MVP plans, and finally viewing results.\n\nData Flow: This diagram illustrates how user input flows through the API to the database and back to the client.\n\nSystem Architecture: The system architecture shows the key components including the frontend, API gateway, backend services, and database."
+  const sampleDiagrams: SimpleDiagramsResponse = {
+    userFlow: {
+      diagram: "graph TD\n  A[User] --> B[Sign Up/Login]\n  B --> C[Dashboard]\n  C --> D[Create MVP Plan]\n  D --> E[View Results]",
+      explanation: "The diagram shows how users navigate through the application starting with sign-up/login, then to the dashboard, creating MVP plans, and finally viewing results."
+    },
+    dataFlow: {
+      diagram: "graph LR\n  A[User Input] --> B[API]\n  B --> C[Database]\n  C --> B\n  B --> D[Client]",
+      explanation: "This diagram illustrates how user input flows through the API to the database and back to the client."
+    },
+    systemArchitecture: {
+      diagram: "graph TD\n  A[Frontend] --> B[API Gateway]\n  B --> C[Backend Services]\n  C --> D[Database]",
+      explanation: "The system architecture shows the key components including the frontend, API gateway, backend services, and database."
+    }
   };
 
   useEffect(() => {

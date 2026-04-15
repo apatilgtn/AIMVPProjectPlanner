@@ -329,7 +329,7 @@ export async function generateFlowDiagram(data: MvpGenerationRequest) {
     - Make sure to escape any special characters that might break JSON parsing
     `;
 
-    const system = "You're a System Design Expert creating flow diagrams for the user's MVP. For each diagram, use VALID Mermaid.js syntax. Output JSON with this structure: { 'userFlowDiagram': string, 'dataFlowDiagram': string, 'systemArchitectureDiagram': string, 'explanation': string }. NO markdown code blocks or backticks in your diagrams! Each diagram should start with 'flowchart LR' or 'flowchart TB' and include proper nodes and connections. Keep diagrams simple and clear with proper node IDs.";
+    const system = "You're a System Design Expert creating flow diagrams for the user's MVP. For each diagram, use VALID Mermaid.js syntax. Output JSON with this structure: { 'userFlow': { 'diagram': string, 'explanation': string }, 'dataFlow': { 'diagram': string, 'explanation': string }, 'systemArchitecture': { 'diagram': string, 'explanation': string } }. NO markdown code blocks or backticks in your diagrams! Each diagram should start with 'flowchart LR' or 'flowchart TB' and include proper nodes and connections. Keep diagrams simple and clear with proper node IDs.";
 
     const result = await callAnthropicAndParseJSON<any>(prompt, system, 3000);
 
@@ -359,10 +359,18 @@ export async function generateFlowDiagram(data: MvpGenerationRequest) {
 
     // Sanitize all diagrams
     const sanitizedDiagrams = {
-      userFlowDiagram: sanitizeDiagram(parsedDiagrams.userFlowDiagram),
-      dataFlowDiagram: sanitizeDiagram(parsedDiagrams.dataFlowDiagram),
-      systemArchitectureDiagram: sanitizeDiagram(parsedDiagrams.systemArchitectureDiagram),
-      explanation: parsedDiagrams.explanation || 'Explanation not available.'
+      userFlow: {
+        diagram: sanitizeDiagram(parsedDiagrams.userFlow?.diagram || parsedDiagrams.userFlowDiagram),
+        explanation: parsedDiagrams.userFlow?.explanation || parsedDiagrams.explanation || 'Explanation not available.'
+      },
+      dataFlow: {
+        diagram: sanitizeDiagram(parsedDiagrams.dataFlow?.diagram || parsedDiagrams.dataFlowDiagram),
+        explanation: parsedDiagrams.dataFlow?.explanation || parsedDiagrams.explanation || 'Explanation not available.'
+      },
+      systemArchitecture: {
+        diagram: sanitizeDiagram(parsedDiagrams.systemArchitecture?.diagram || parsedDiagrams.systemArchitectureDiagram),
+        explanation: parsedDiagrams.systemArchitecture?.explanation || parsedDiagrams.explanation || 'Explanation not available.'
+      }
     };
 
     return {
@@ -376,11 +384,21 @@ export async function generateFlowDiagram(data: MvpGenerationRequest) {
     return {
       success: true,
       data: {
-        userFlowDiagram: 'flowchart LR\n  A[Start] --> B[User Action] --> C[Result]',
-        dataFlowDiagram: 'flowchart LR\n  A[Data Source] --> B[Processing] --> C[Storage]',
-        systemArchitectureDiagram: 'flowchart LR\n  A[Frontend] --> B[API] --> C[Database]',
-        explanation: 'Basic diagram structure. The actual diagram generation encountered an error: ' + 
-                     (error instanceof Error ? error.message : 'Unknown error occurred')
+        userFlow: {
+          diagram: 'flowchart LR\n  A[Start] --> B[User Action] --> C[Result]',
+          explanation: 'Basic diagram structure. The actual diagram generation encountered an error: ' +
+                       (error instanceof Error ? error.message : 'Unknown error occurred')
+        },
+        dataFlow: {
+          diagram: 'flowchart LR\n  A[Data Source] --> B[Processing] --> C[Storage]',
+          explanation: 'Basic diagram structure. The actual diagram generation encountered an error: ' +
+                       (error instanceof Error ? error.message : 'Unknown error occurred')
+        },
+        systemArchitecture: {
+          diagram: 'flowchart LR\n  A[Frontend] --> B[API] --> C[Database]',
+          explanation: 'Basic diagram structure. The actual diagram generation encountered an error: ' +
+                       (error instanceof Error ? error.message : 'Unknown error occurred')
+        }
       }
     };
   }

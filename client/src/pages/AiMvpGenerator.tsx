@@ -12,7 +12,6 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import ReactMarkdown from 'react-markdown';
 import { 
-  ApiResponse, 
   MvpPlanResponse, 
   FeaturesResponse, 
   MilestonesResponse, 
@@ -21,6 +20,7 @@ import {
   Milestone,
   Kpi
 } from '@/types/ai';
+import { ApiResponse } from '@/types/api';
 
 export default function AiMvpGenerator() {
   const { projectId } = useParams();
