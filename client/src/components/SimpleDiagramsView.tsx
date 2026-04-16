@@ -11,20 +11,7 @@ import UserFlowDiagram from './UserFlowDiagram';
 import DataFlowDiagram from './DataFlowDiagram';
 import SystemArchitectureDiagram from './SystemArchitectureDiagram';
 
-export interface DiagramsResponse {
-  userFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  dataFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  systemArchitecture?: {
-    diagram?: string;
-    explanation: string;
-  };
-}
+import { DiagramsResponse } from '@/types/ai';
 
 interface SimpleDiagramsViewProps {
   diagrams: DiagramsResponse;
@@ -32,9 +19,19 @@ interface SimpleDiagramsViewProps {
 }
 
 const SimpleDiagramsView: React.FC<SimpleDiagramsViewProps> = ({ diagrams, className = '' }) => {
-  const userFlowExplanation = diagrams.userFlow?.explanation || "User flow information not available";
-  const dataFlowExplanation = diagrams.dataFlow?.explanation || "Data flow information not available";
-  const systemArchExplanation = diagrams.systemArchitecture?.explanation || "System architecture information not available";
+  const extractExplanation = (text: string, type: string) => {
+    if (!text) return `${type} information not available`;
+    const parts = text.split('\n\n');
+    const part = parts.find(p => p.startsWith(type));
+    if (part) {
+      return part.replace(`${type}:`, '').trim();
+    }
+    return text;
+  };
+
+  const userFlowExplanation = extractExplanation(diagrams.explanation, 'User Flow');
+  const dataFlowExplanation = extractExplanation(diagrams.explanation, 'Data Flow');
+  const systemArchExplanation = extractExplanation(diagrams.explanation, 'System Architecture');
   
   return (
     <div className={className}>
