@@ -313,7 +313,7 @@ export const generateMvpPlanHtml = (
               </div>
             </div>
           </div>
-          <p>${extractExplanation(aiDiagrams.data.explanation, 'User Flow')}</p>
+          <p>${extractExplanation(aiDiagrams.data.explanation || '', 'User Flow')}</p>
         </div>
         
         <div class="diagram-section">
@@ -353,7 +353,7 @@ export const generateMvpPlanHtml = (
               </div>
             </div>
           </div>
-          <p>${extractExplanation(aiDiagrams.data.explanation, 'Data Flow')}</p>
+          <p>${extractExplanation(aiDiagrams.data.explanation || '', 'Data Flow')}</p>
         </div>
         
         <div class="diagram-section">
@@ -391,7 +391,7 @@ export const generateMvpPlanHtml = (
               </div>
             </div>
           </div>
-          <p>${extractExplanation(aiDiagrams.data.explanation, 'System Architecture')}</p>
+          <p>${extractExplanation(aiDiagrams.data.explanation || '', 'System Architecture')}</p>
         </div>
       </div>
     `;

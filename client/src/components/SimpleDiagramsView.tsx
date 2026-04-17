@@ -1,4 +1,5 @@
 import React from 'react';
+import { DiagramsResponse } from '@/types/ai';
 import {
   Card,
   CardContent,
@@ -10,21 +11,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import UserFlowDiagram from './UserFlowDiagram';
 import DataFlowDiagram from './DataFlowDiagram';
 import SystemArchitectureDiagram from './SystemArchitectureDiagram';
-
-export interface DiagramsResponse {
-  userFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  dataFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  systemArchitecture?: {
-    diagram?: string;
-    explanation: string;
-  };
-}
 
 interface SimpleDiagramsViewProps {
   diagrams: DiagramsResponse;

@@ -59,8 +59,27 @@ export interface KpisResponse {
 
 // Response type for flow diagram generation
 export interface DiagramsResponse {
-  userFlowDiagram: string;
-  dataFlowDiagram: string;
-  systemArchitectureDiagram: string;
-  explanation: string;
+  userFlow?: {
+    diagram?: string;
+    explanation: string;
+  };
+  dataFlow?: {
+    diagram?: string;
+    explanation: string;
+  };
+  systemArchitecture?: {
+    diagram?: string;
+    explanation: string;
+  };
+  // Fallback properties for backward compatibility
+  userFlowDiagram?: string;
+  dataFlowDiagram?: string;
+  systemArchitectureDiagram?: string;
+  explanation?: string;
+}
+export interface ApiResponse<T = any> {
+  success: boolean;
+  data: T;
+  message?: string;
+  error?: string;
 }
