@@ -65,7 +65,7 @@ const DiagramsView = ({ diagrams, className = '' }: DiagramsViewProps) => {
                 The user flow diagram illustrates the end-to-end journey a user takes through the application.
               </p>
               <MermaidDiagram
-                chart={diagrams.userFlowDiagram}
+                chart={diagrams.userFlowDiagram || ''}
                 className="bg-white p-4 rounded-lg overflow-auto max-h-[600px] border border-slate-200"
               />
               <p className="text-sm text-slate-600 mt-4 italic">
@@ -84,7 +84,7 @@ const DiagramsView = ({ diagrams, className = '' }: DiagramsViewProps) => {
                 This diagram shows how information moves through the system, including data processing and storage.
               </p>
               <MermaidDiagram
-                chart={diagrams.dataFlowDiagram}
+                chart={diagrams.dataFlowDiagram || ''}
                 className="bg-white p-4 rounded-lg overflow-auto max-h-[600px] border border-slate-200"
               />
               <p className="text-sm text-slate-600 mt-4 italic">
@@ -103,7 +103,7 @@ const DiagramsView = ({ diagrams, className = '' }: DiagramsViewProps) => {
                 The system architecture diagram provides a high-level overview of the technical components.
               </p>
               <MermaidDiagram
-                chart={diagrams.systemArchitectureDiagram}
+                chart={diagrams.systemArchitectureDiagram || ''}
                 className="bg-white p-4 rounded-lg overflow-auto max-h-[600px] border border-slate-200"
               />
               <p className="text-sm text-slate-600 mt-4 italic">
