@@ -1315,7 +1315,25 @@ export default function SimpleMvpCreator() {
                     <p className="mt-4 text-slate-500">Loading diagrams...</p>
                   </div>
                 ) : (
-                  <SimpleDiagramsView diagrams={aiDiagrams.data} />
+
+                  (() => {
+                    const transformedDiagrams = aiDiagrams?.success && aiDiagrams?.data ? {
+                      userFlow: {
+                        diagram: aiDiagrams.data.userFlowDiagram,
+                        explanation: aiDiagrams.data.explanation || "User Flow Diagram"
+                      },
+                      dataFlow: {
+                        diagram: aiDiagrams.data.dataFlowDiagram,
+                        explanation: aiDiagrams.data.explanation || "Data Flow Diagram"
+                      },
+                      systemArchitecture: {
+                        diagram: aiDiagrams.data.systemArchitectureDiagram,
+                        explanation: aiDiagrams.data.explanation || "System Architecture Diagram"
+                      }
+                    } : undefined;
+                    return transformedDiagrams ? <SimpleDiagramsView diagrams={transformedDiagrams} /> : null;
+                  })()
+
                 )}
               </CardContent>
               <CardFooter className="bg-slate-50 border-t border-slate-200 p-4 flex flex-wrap gap-4">
