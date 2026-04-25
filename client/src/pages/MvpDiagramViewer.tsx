@@ -1,3 +1,4 @@
+import { transformDiagramsResponse } from "@/lib/transformDiagrams";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -72,7 +73,7 @@ const MvpDiagramViewer = () => {
                 <p className="mt-4 text-slate-500">Loading diagrams...</p>
               </div>
             ) : (
-              <SimpleDiagramsView diagrams={diagrams} />
+              <SimpleDiagramsView diagrams={transformDiagramsResponse(diagrams)} />
             )}
           </CardContent>
         </Card>
