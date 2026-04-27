@@ -57,6 +57,13 @@ export interface KpisResponse {
   kpis: Kpi[];
 }
 
+// Generic API response type
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message?: string;
+}
+
 // Response type for flow diagram generation
 export interface DiagramsResponse {
   userFlowDiagram: string;
