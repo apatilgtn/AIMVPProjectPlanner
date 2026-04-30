@@ -42,6 +42,10 @@ export const generatePlanHandler = async (req: Request, res: Response) => {
       competitors
     });
 
+    if (!result.success) {
+      return res.status(500).json(result);
+    }
+
     return res.json(result);
   } catch (error) {
     console.error('Error in generate-plan route:', error);
@@ -82,6 +86,10 @@ aiRouter.post('/generate-features', async (req: Request, res: Response) => {
       keyBenefits,
       additionalNotes
     });
+
+    if (!result.success) {
+      return res.status(500).json(result);
+    }
 
     return res.json(result);
   } catch (error) {
@@ -124,6 +132,10 @@ aiRouter.post('/generate-milestones', async (req: Request, res: Response) => {
       features
     });
 
+    if (!result.success) {
+      return res.status(500).json(result);
+    }
+
     return res.json(result);
   } catch (error) {
     console.error('Error in generate-milestones route:', error);
@@ -162,6 +174,10 @@ aiRouter.post('/generate-kpis', async (req: Request, res: Response) => {
       keyBenefits: keyBenefits || [],
       additionalNotes
     });
+
+    if (!result.success) {
+      return res.status(500).json(result);
+    }
 
     return res.json(result);
   } catch (error) {
@@ -203,6 +219,10 @@ aiRouter.post('/generate-diagrams', async (req: Request, res: Response) => {
       additionalNotes,
       features
     });
+
+    if (!result.success) {
+      return res.status(500).json(result);
+    }
 
     return res.json(result);
   } catch (error) {

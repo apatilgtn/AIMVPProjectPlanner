@@ -18,6 +18,7 @@ describe('aiRouter - generate-plan', () => {
   let jsonMock: any;
 
   beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.clearAllMocks();
     jsonMock = vi.fn().mockReturnThis();
     statusMock = vi.fn().mockReturnValue({ json: jsonMock });
