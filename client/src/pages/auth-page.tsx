@@ -133,7 +133,7 @@ const AuthPage: React.FC = () => {
         });
         navigate("/");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login error:", error);
       toast({
         title: "Login failed",
@@ -156,7 +156,7 @@ const AuthPage: React.FC = () => {
         });
         navigate("/");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Registration error:", error);
       toast({
         title: "Registration failed",
