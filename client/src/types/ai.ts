@@ -64,3 +64,11 @@ export interface DiagramsResponse {
   systemArchitectureDiagram: string;
   explanation: string;
 }
+
+// Generic API response type
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  message?: string;
+  errors?: any[];
+}
