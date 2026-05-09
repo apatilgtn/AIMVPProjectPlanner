@@ -11,23 +11,10 @@ import UserFlowDiagram from './UserFlowDiagram';
 import DataFlowDiagram from './DataFlowDiagram';
 import SystemArchitectureDiagram from './SystemArchitectureDiagram';
 
-export interface DiagramsResponse {
-  userFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  dataFlow?: {
-    diagram?: string;
-    explanation: string;
-  };
-  systemArchitecture?: {
-    diagram?: string;
-    explanation: string;
-  };
-}
+import { DiagramsResponseView } from '@/lib/transformDiagrams';
 
 interface SimpleDiagramsViewProps {
-  diagrams: DiagramsResponse;
+  diagrams: DiagramsResponseView;
   className?: string;
 }
 
