@@ -72,7 +72,7 @@ const MvpDiagramViewer = () => {
                 <p className="mt-4 text-slate-500">Loading diagrams...</p>
               </div>
             ) : (
-              <SimpleDiagramsView diagrams={diagrams} />
+              <SimpleDiagramsView diagrams={{ userFlow: { diagram: diagrams.userFlowDiagram, explanation: diagrams.explanation }, dataFlow: { diagram: diagrams.dataFlowDiagram, explanation: diagrams.explanation }, systemArchitecture: { diagram: diagrams.systemArchitectureDiagram, explanation: diagrams.explanation } }} />
             )}
           </CardContent>
         </Card>
