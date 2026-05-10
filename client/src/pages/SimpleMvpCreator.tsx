@@ -1315,7 +1315,7 @@ export default function SimpleMvpCreator() {
                     <p className="mt-4 text-slate-500">Loading diagrams...</p>
                   </div>
                 ) : (
-                  <SimpleDiagramsView diagrams={aiDiagrams.data} />
+                  <SimpleDiagramsView diagrams={{ userFlow: { diagram: aiDiagrams.data.userFlowDiagram, explanation: aiDiagrams.data.explanation }, dataFlow: { diagram: aiDiagrams.data.dataFlowDiagram, explanation: aiDiagrams.data.explanation }, systemArchitecture: { diagram: aiDiagrams.data.systemArchitectureDiagram, explanation: aiDiagrams.data.explanation } }} />
                 )}
               </CardContent>
               <CardFooter className="bg-slate-50 border-t border-slate-200 p-4 flex flex-wrap gap-4">
