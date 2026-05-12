@@ -22,6 +22,7 @@ import { exportToPdf, exportToDocx } from '@/lib/documentUtils';
 import DiagramsView from '@/components/DiagramsView';
 import SimpleDiagramsView from '@/components/SimpleDiagramsView';
 import { insertMvpPlanSchema } from '@shared/schema';
+import { transformDiagramsResponse } from '@/lib/transformDiagrams';
 import { 
   BrainCircuit, 
   Sparkles, 
@@ -1315,7 +1316,7 @@ export default function SimpleMvpCreator() {
                     <p className="mt-4 text-slate-500">Loading diagrams...</p>
                   </div>
                 ) : (
-                  <SimpleDiagramsView diagrams={aiDiagrams.data} />
+                  <SimpleDiagramsView diagrams={transformDiagramsResponse(aiDiagrams.data)} />
                 )}
               </CardContent>
               <CardFooter className="bg-slate-50 border-t border-slate-200 p-4 flex flex-wrap gap-4">
