@@ -7,6 +7,7 @@ import { Network, ArrowLeft } from 'lucide-react';
 import { useLocation, useRoute } from 'wouter';
 import SimpleDiagramsView from '@/components/SimpleDiagramsView';
 import { DiagramsResponse } from '@/types/ai';
+import { transformDiagramsResponse } from '@/lib/transformDiagrams';
 
 const MvpDiagramViewer = () => {
   const [, navigate] = useLocation();
@@ -72,7 +73,7 @@ const MvpDiagramViewer = () => {
                 <p className="mt-4 text-slate-500">Loading diagrams...</p>
               </div>
             ) : (
-              <SimpleDiagramsView diagrams={diagrams} />
+              <SimpleDiagramsView diagrams={transformDiagramsResponse(diagrams) || {}} />
             )}
           </CardContent>
         </Card>
