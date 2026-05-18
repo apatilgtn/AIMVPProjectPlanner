@@ -413,7 +413,7 @@ export default function AiMvpGenerator() {
                   <div>
                     <h3 className="text-lg font-medium">Key Features</h3>
                     <ul className="list-disc list-inside">
-                      {aiPlan.data.keyFeatures.map((feature, index) => (
+                      {aiPlan.data.keyFeatures.map((feature: any, index: number) => (
                         <li key={index}>{feature}</li>
                       ))}
                     </ul>
@@ -489,7 +489,7 @@ export default function AiMvpGenerator() {
                 </Alert>
               ) : aiFeatures?.success && aiFeatures?.data?.featureIdeas ? (
                 <div className="space-y-6">
-                  {aiFeatures.data.featureIdeas.map((feature, index) => (
+                  {aiFeatures.data.featureIdeas.map((feature: any, index: number) => (
                     <Card key={index}>
                       <CardHeader>
                         <div className="flex justify-between items-start">
@@ -578,8 +578,8 @@ export default function AiMvpGenerator() {
               ) : aiMilestones?.success && aiMilestones?.data?.milestones ? (
                 <div className="space-y-6">
                   {aiMilestones.data.milestones
-                    .sort((a, b) => a.order - b.order)
-                    .map((milestone, index) => (
+                    .sort((a: any, b: any) => a.order - b.order)
+                    .map((milestone: any, index: number) => (
                       <Card key={index}>
                         <CardHeader>
                           <div className="flex justify-between items-start">
@@ -596,7 +596,7 @@ export default function AiMvpGenerator() {
                             <div>
                               <h4 className="font-medium text-sm">Deliverables</h4>
                               <ul className="list-disc list-inside text-sm text-muted-foreground mt-1">
-                                {milestone.deliverables.map((item, i) => (
+                                {milestone.deliverables.map((item: string, i: number) => (
                                   <li key={i}>{item}</li>
                                 ))}
                               </ul>
@@ -608,7 +608,7 @@ export default function AiMvpGenerator() {
                             <div>
                               <h4 className="font-medium text-sm">Validation Steps</h4>
                               <ul className="list-disc list-inside text-sm text-muted-foreground mt-1">
-                                {milestone.validation_steps.map((item, i) => (
+                                {milestone.validation_steps.map((item: string, i: number) => (
                                   <li key={i}>{item}</li>
                                 ))}
                               </ul>
@@ -675,7 +675,7 @@ export default function AiMvpGenerator() {
                 </Alert>
               ) : aiKpis?.success && aiKpis?.data?.kpis ? (
                 <div className="space-y-6">
-                  {aiKpis.data.kpis.map((kpi, index) => (
+                  {aiKpis.data.kpis.map((kpi: any, index: number) => (
                     <Card key={index}>
                       <CardHeader>
                         <div className="flex justify-between items-start">
