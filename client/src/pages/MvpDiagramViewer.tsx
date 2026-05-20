@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Spinner } from '@/components/ui/spinner';
 import { Network, ArrowLeft } from 'lucide-react';
 import { useLocation, useRoute } from 'wouter';
+import { transformDiagramsResponse } from "@/lib/transformDiagrams";
 import SimpleDiagramsView from '@/components/SimpleDiagramsView';
 import { DiagramsResponse } from '@/types/ai';
 
@@ -72,7 +73,7 @@ const MvpDiagramViewer = () => {
                 <p className="mt-4 text-slate-500">Loading diagrams...</p>
               </div>
             ) : (
-              <SimpleDiagramsView diagrams={diagrams} />
+              <SimpleDiagramsView diagrams={transformDiagramsResponse(diagrams)} />
             )}
           </CardContent>
         </Card>
