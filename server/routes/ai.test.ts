@@ -19,6 +19,7 @@ describe('aiRouter - generate-plan', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     jsonMock = vi.fn().mockReturnThis();
     statusMock = vi.fn().mockReturnValue({ json: jsonMock });
     mockResponse = {
@@ -115,9 +116,7 @@ describe('aiRouter - generate-plan', () => {
 
     const errorMessage = 'AI service unavailable';
     // Force an error to be thrown to trigger the catch block in the route handler
-    (generateMvpPlan as any).mockImplementationOnce(() => {
-      throw new Error(errorMessage);
-    });
+    (generateMvpPlan as any).mockRejectedValueOnce(new Error(errorMessage));
 
     await generatePlanHandler(mockRequest as Request, mockResponse as Response);
 
