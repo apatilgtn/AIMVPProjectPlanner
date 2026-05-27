@@ -19,6 +19,7 @@ describe('anthropic service - error handling in callAnthropicAndParseJSON', () =
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     const { __mockCreate } = await import('@anthropic-ai/sdk') as any;
     mockCreate = __mockCreate;
   });
