@@ -1,3 +1,4 @@
+import { transformDiagramsResponse } from "@/lib/transformDiagrams";
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useLocation } from 'wouter';
@@ -1315,7 +1316,7 @@ export default function SimpleMvpCreator() {
                     <p className="mt-4 text-slate-500">Loading diagrams...</p>
                   </div>
                 ) : (
-                  <SimpleDiagramsView diagrams={aiDiagrams.data} />
+                  <SimpleDiagramsView diagrams={transformDiagramsResponse(aiDiagrams?.data)} />
                 )}
               </CardContent>
               <CardFooter className="bg-slate-50 border-t border-slate-200 p-4 flex flex-wrap gap-4">
