@@ -1,4 +1,9 @@
 // Response type for MVP Plan generation
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
 export interface MvpPlanResponse {
   executiveSummary: string;
   problemStatement: string;
