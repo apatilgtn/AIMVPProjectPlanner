@@ -11,7 +11,7 @@ import UserFlowDiagram from './UserFlowDiagram';
 import DataFlowDiagram from './DataFlowDiagram';
 import SystemArchitectureDiagram from './SystemArchitectureDiagram';
 
-export interface DiagramsResponse {
+export interface DiagramsResponseView {
   userFlow?: {
     diagram?: string;
     explanation: string;
@@ -27,7 +27,7 @@ export interface DiagramsResponse {
 }
 
 interface SimpleDiagramsViewProps {
-  diagrams: DiagramsResponse;
+  diagrams: DiagramsResponseView;
   className?: string;
 }
 
