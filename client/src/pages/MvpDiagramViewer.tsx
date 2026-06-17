@@ -8,6 +8,23 @@ import { useLocation, useRoute } from 'wouter';
 import SimpleDiagramsView from '@/components/SimpleDiagramsView';
 import { DiagramsResponse } from '@/types/ai';
 
+const transformDiagramsResponse = (raw: DiagramsResponse) => {
+  return {
+    userFlow: {
+      diagram: raw.userFlowDiagram,
+      explanation: raw.explanation
+    },
+    dataFlow: {
+      diagram: raw.dataFlowDiagram,
+      explanation: raw.explanation
+    },
+    systemArchitecture: {
+      diagram: raw.systemArchitectureDiagram,
+      explanation: raw.explanation
+    }
+  };
+};
+
 const MvpDiagramViewer = () => {
   const [, navigate] = useLocation();
   const [diagrams, setDiagrams] = useState<DiagramsResponse | null>(null);
@@ -72,7 +89,7 @@ const MvpDiagramViewer = () => {
                 <p className="mt-4 text-slate-500">Loading diagrams...</p>
               </div>
             ) : (
-              <SimpleDiagramsView diagrams={diagrams} />
+              <SimpleDiagramsView diagrams={transformDiagramsResponse(diagrams)} />
             )}
           </CardContent>
         </Card>
