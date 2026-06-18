@@ -44,7 +44,7 @@ async function loginUser(credentials: z.infer<typeof loginSchema>) {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.message || "Login failed");
+    throw new Error(error?.message || "Login failed");
   }
 
   return response.json();
@@ -61,7 +61,7 @@ async function registerUser(credentials: z.infer<typeof loginSchema>) {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.message || "Registration failed");
+    throw new Error(error?.message || "Registration failed");
   }
 
   return response.json();
@@ -133,11 +133,11 @@ const AuthPage: React.FC = () => {
         });
         navigate("/");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login error:", error);
       toast({
         title: "Login failed",
-        description: error.message || "Invalid username or password",
+        description: error?.message || "Invalid username or password",
         variant: "destructive",
       });
     } finally {
@@ -156,11 +156,11 @@ const AuthPage: React.FC = () => {
         });
         navigate("/");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Registration error:", error);
       toast({
         title: "Registration failed",
-        description: error.message || "Failed to create account",
+        description: error?.message || "Failed to create account",
         variant: "destructive",
       });
     } finally {
