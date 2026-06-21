@@ -58,6 +58,13 @@ export interface KpisResponse {
 }
 
 // Response type for flow diagram generation
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  error?: string;
+}
+
+// Response type for flow diagram generation
 export interface DiagramsResponse {
   userFlowDiagram: string;
   dataFlowDiagram: string;
