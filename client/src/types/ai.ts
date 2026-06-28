@@ -1,3 +1,9 @@
+export interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  message?: string;
+}
+
 // Response type for MVP Plan generation
 export interface MvpPlanResponse {
   executiveSummary: string;
