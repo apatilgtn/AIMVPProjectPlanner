@@ -11,8 +11,8 @@ import { useProject } from '@/contexts/ProjectContext';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import ReactMarkdown from 'react-markdown';
+import { ApiResponse } from '@/types/ai';
 import { 
-  ApiResponse, 
   MvpPlanResponse, 
   FeaturesResponse, 
   MilestonesResponse, 
