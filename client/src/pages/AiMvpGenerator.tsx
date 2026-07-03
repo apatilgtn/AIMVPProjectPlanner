@@ -489,7 +489,7 @@ export default function AiMvpGenerator() {
                 </Alert>
               ) : aiFeatures?.success && aiFeatures?.data?.featureIdeas ? (
                 <div className="space-y-6">
-                  {aiFeatures.data.featureIdeas.map((feature, index) => (
+                  {aiFeatures.data.featureIdeas.map((feature: FeatureIdea, index: number) => (
                     <Card key={index}>
                       <CardHeader>
                         <div className="flex justify-between items-start">
@@ -596,7 +596,7 @@ export default function AiMvpGenerator() {
                             <div>
                               <h4 className="font-medium text-sm">Deliverables</h4>
                               <ul className="list-disc list-inside text-sm text-muted-foreground mt-1">
-                                {milestone.deliverables.map((item, i) => (
+                                {milestone.deliverables.map((item: string, i: number) => (
                                   <li key={i}>{item}</li>
                                 ))}
                               </ul>
