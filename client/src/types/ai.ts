@@ -64,3 +64,9 @@ export interface DiagramsResponse {
   systemArchitectureDiagram: string;
   explanation: string;
 }
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message?: string;
+}
